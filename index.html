@@ -80,18 +80,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 /* List */
 .listhead{display:flex;justify-content:space-between;align-items:center}
-.listhead h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
-.list{background:var(--surface);border-radius:24px;overflow:hidden}
-.tx{display:flex;gap:14px;align-items:flex-start;padding:16px 16px 0;width:100%;text-align:left}
+.listhead h2{margin:0;font-size:28px;line-height:1.2;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.list{background:var(--surface);border-radius:26px;overflow:hidden}
+.tx{display:flex;gap:16px;align-items:flex-start;padding:18px 18px 0;width:100%;text-align:left}
 .tx:hover{background:#232326}
-.ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;flex:none}
-.txbody{flex:1;min-width:0;padding-bottom:16px;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.ico{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;flex:none}
+.txbody{flex:1;min-width:0;padding-bottom:28px;border-bottom:1px solid var(--line);display:flex;gap:10px}
 .tx:last-child .txbody{border-bottom:0}
 .txmain{flex:1;min-width:0}
-.txmain strong{display:block;font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.txmain span{display:block;color:var(--muted);font-size:14px}
-.txamt{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-variant-numeric:tabular-nums;font-size:17px;font-weight:600}
-.badge{font-size:12px;background:var(--surface-2);color:#c7c7cc;padding:2px 7px;border-radius:6px;font-weight:700}
+.txmain strong{display:block;font-size:18px;line-height:1.35;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.txmain span{display:block;color:var(--muted);font-size:15px;line-height:1.4}
+.txamt{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-variant-numeric:tabular-nums;font-size:20px;line-height:1.25;font-weight:600;white-space:nowrap}
+.badge{font-size:13px;background:var(--surface-2);color:#c7c7cc;padding:2px 8px;border-radius:7px;font-weight:700}
 .empty{padding:28px;text-align:center;color:var(--muted)}
 
 .fab{position:fixed;right:calc(max(20px,env(safe-area-inset-right,0px)));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--fg);color:#000;font-size:30px;font-weight:500;display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.6)}
@@ -229,10 +229,9 @@ function seed(){
     {id:c1,name:"Lumen Card",finish:"titanium",last4:"4821"},
     {id:c2,name:"Lumen Night",finish:"graphite",last4:"0937"}],
    tx:[
-    {id:uid(),card:c1,merchant:"Northwind Coffee",amount:6.40,date:daysAgo(1),method:"Tap to Pay",cash:2,color:"#c08a2e"},
-    {id:uid(),card:c1,merchant:"Atlas Books",amount:32.15,date:daysAgo(3),method:"Card Number Used",cash:1,color:"#3a7bd5"},
-    {id:uid(),card:c1,merchant:"Orbit Mobile",amount:21.32,date:daysAgo(9),method:"Card Number Used",cash:1,color:"#9c86f2"},
-    {id:uid(),card:c1,merchant:"Harbor Market",amount:47.98,date:daysAgo(14),method:"Tap to Pay",cash:2,color:"#2f9e6e"}]};
+    {id:uid(),card:c1,merchant:"Salomon Inc.",amount:48.99,date:"2026-11-02",method:"Tap to Pay",cash:2,color:"#d63b5c"},
+    {id:uid(),card:c1,merchant:"7-11",amount:2.48,date:"2026-10-31",method:"Tap to Pay",cash:2,color:"#2f9e6e"},
+    {id:uid(),card:c1,merchant:"Maison Goyard",amount:324.46,date:"2026-10-30",method:"Tap to Pay",cash:2,color:"#e5603c"}]};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem("lumen-wallet"))}catch(e){}
