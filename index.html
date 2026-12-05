@@ -222,7 +222,7 @@ const daysAgo=d=>{const t=new Date();t.setDate(t.getDate()-d);return t.toISOStri
 function seed(){
   const c1=uid(),c2=uid();
   return {active:c1,cards:[
-    {id:c1,name:"Lumen Card",finish:"titanium",last4:"4821"},
+    {id:c1,name:"Lumen Card",finish:"titanium",last4:"0582",showName:false},
     {id:c2,name:"Lumen Night",finish:"graphite",last4:"0937"}],
    tx:[
     {id:uid(),card:c1,merchant:"Salomon Inc.",amount:48.99,date:"2026-11-02",method:"Tap to Pay",cash:2,color:"#d63b5c"},
@@ -250,13 +250,15 @@ function renderHolder(){
   document.querySelectorAll(".card .holdername").forEach(e=>e.textContent=h.name);
 }
 const save=()=>{try{localStorage.setItem("lumen-wallet",JSON.stringify(S))}catch(e){}};
+const starterCard=S.cards.find(c=>c.name==="Lumen Card"&&c.last4==="4821");
+if(starterCard){starterCard.last4="0582";starterCard.showName=false;save()}
 
 const mark=`<div class="mark apple" role="img" aria-label="Apple"></div>`;
 const net=`<div class="net"><div class="netmark" role="img" aria-label="Mastercard"></div></div>`;
 
 function renderCards(){
   const el=document.getElementById("cards");
-  el.innerHTML=S.cards.map(c=>`<div class="card ${c.finish}" data-id="${c.id}">${mark}<div class="row"><div><div class="holdername">${esc(S.holder.name)}</div><div class="name">${esc(c.name)}</div><div class="num">•••• ${esc(c.last4)}</div></div>${net}</div></div>`).join("");
+  el.innerHTML=S.cards.map(c=>`<div class="card ${c.finish}" data-id="${c.id}">${mark}<div class="row"><div><div class="holdername">${esc(S.holder.name)}</div>${c.showName===false?"":`<div class="name">${esc(c.name)}</div>`}<div class="num">•••• ${esc(c.last4)}</div></div>${net}</div></div>`).join("");
   const idx=Math.max(0,S.cards.findIndex(c=>c.id===S.active));
   requestAnimationFrame(()=>{el.scrollLeft=idx*(el.clientWidth+14)});
   renderDots();
@@ -368,7 +370,7 @@ function renderInfo(){
   const c=S.cards.find(x=>x.id===S.active)||S.cards[0];
   const txs=S.tx.filter(t=>t.card===c.id);
   const spent=txs.reduce((s,t)=>s+ +t.amount,0),cash=txs.reduce((s,t)=>s+t.amount*t.cash/100,0);
-  miniCard.innerHTML=`<div class="card ${c.finish}">${mark}<div class="row"><div><div class="holdername">${esc(S.holder.name)}</div><div class="name">${esc(c.name)}</div><div class="num">•••• ${esc(c.last4)}</div></div>${net}</div></div>`;
+  miniCard.innerHTML=`<div class="card ${c.finish}">${mark}<div class="row"><div><div class="holdername">${esc(S.holder.name)}</div>${c.showName===false?"":`<div class="name">${esc(c.name)}</div>`}<div class="num">•••• ${esc(c.last4)}</div></div>${net}</div></div>`;
   cInfo.innerHTML=[["Card Name",c.name],["Card Number","•••• •••• •••• "+c.last4],["Finish",FINISHES[c.finish]],["Network","Mastercard"],["Transactions",String(txs.length)],["Total Spent",fmt(spent)],["Daily Cash Earned",fmt(cash)]].map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join("");
   rmCard.hidden=S.cards.length<2;
 }
