@@ -94,8 +94,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .badge{font-size:13px;background:var(--surface-2);color:#c7c7cc;padding:2px 8px;border-radius:7px;font-weight:700}
 .empty{padding:28px;text-align:center;color:var(--muted)}
 
-.fab{position:fixed;right:calc(max(20px,env(safe-area-inset-right,0px)));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--fg);color:#000;font-size:30px;font-weight:500;display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.6)}
-
 /* Sheets */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .sheet{width:100%;max-width:480px;background:var(--surface);border-radius:24px 24px 0 0;padding:20px max(20px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;max-height:90%;overflow-y:auto;animation:up .25s ease}
@@ -168,8 +166,7 @@ input,select{font:inherit;font-size:16px;color:var(--fg);background:var(--surfac
 .sheet{animation:up .45s cubic-bezier(.2,.9,.25,1)}
 @keyframes up{from{transform:translateY(100%)}}
 @keyframes down{to{transform:translateY(100%)}}
-.fab{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.fab:active,.round:active,.pill button:active,.edit:active,.primary:active{transform:scale(.94)}
+.round:active,.pill button:active,.edit:active,.primary:active{transform:scale(.94)}
 .round,.pill button,.edit,.primary{transition:transform .2s,background .2s}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -211,7 +208,6 @@ input,select{font:inherit;font-size:16px;color:var(--fg);background:var(--surfac
   </div>
 </section>
 
-<button class="fab" id="fab" aria-label="Add transaction">+</button>
 <div id="sheetRoot"></div>
 
 <script>
@@ -366,7 +362,6 @@ function openAddCard(){
   document.getElementById("f").onsubmit=e=>{e.preventDefault();const id=uid();
     S.cards.push({id,name:n.value.trim(),finish:fi.value,last4:l.value});S.active=id;save();close();renderCards();renderData()};
 }
-document.getElementById("fab").onclick=openAddTx;
 document.getElementById("addCardBtn").onclick=openAddCard;
 const appEl=document.querySelector(".app");
 function renderInfo(){
